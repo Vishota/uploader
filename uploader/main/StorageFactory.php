@@ -9,7 +9,11 @@ final class StorageFactory implements StorageFactoryInterface {
 	}
     public function getDatabase(): DatabaseInterface {
         if (!isset($this->db)) {
-            $this->db = new Database('storage', 'root', 'mysql');
+            $this->db = new Database(
+                getenv('UPLOADER_DB_NAME') ?: 'storage',
+                getenv('UPLOADER_DB_USER') ?: 'root',
+                getenv('UPLOADER_DB_PASSWORD') ?: ''
+            );
         }
         return $this->db;
         //return StorageDatabase::getInstance();
